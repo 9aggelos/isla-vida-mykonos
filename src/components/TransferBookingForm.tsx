@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { trackLead } from "../lib/leadTracking";
 import { Mail, MessageCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -126,6 +127,7 @@ export function TransferBookingForm({ initialService = "airport" }: { initialSer
     setProblem(found);
     if (found) return;
     const message = buildMessage();
+    trackLead(channel === "whatsapp" ? "whatsapp" : "email", "booking_form");
     if (channel === "whatsapp") {
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     } else {
