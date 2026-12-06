@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, Instagram } from "lucide-react";
+import { openCookieSettings } from "./CookieConsent";
 
 export function Footer() {
   return (
@@ -129,6 +130,14 @@ export function Footer() {
 
         <div className="mt-12 border-t border-white/10 pt-8 text-center text-xs text-navy-muted">
           <p>&copy; {new Date().getFullYear()} Isla Vida Mykonos. All rights reserved.</p>
+          <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link to="/privacy" className="hover:text-white transition-colors">
+              Privacy & cookie policy
+            </Link>
+            <button type="button" onClick={openCookieSettings} className="hover:text-white transition-colors">
+              Cookie settings
+            </button>
+          </p>
         </div>
       </div>
     </footer>
