@@ -80,9 +80,17 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 // Google Tag Manager container.
 const GTM_ID = "GTM-5VPS8FWX";
+// Where visitors must opt in before analytics and ads cookies (EU/EEA, UK, Switzerland).
+const CONSENT_REGIONS = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT",
+  "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+];
 const CONSENT_DEFAULTS = [
   "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;",
-  "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});",
+  // Outside Europe: measured by default (visitors can opt out under "Cookie settings").
+  "gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted',functionality_storage:'granted',security_storage:'granted'});",
+  // EU/EEA, UK and Switzerland: everything denied until the visitor accepts in the banner.
+  `gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',region:${JSON.stringify(CONSENT_REGIONS)},wait_for_update:500});`,
   "gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);",
   `try{var c=JSON.parse(localStorage.getItem(${JSON.stringify(CONSENT_KEY)})||'null');if(c){var m=c.marketing?'granted':'denied';gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:m,ad_user_data:m,ad_personalization:m});}}catch(e){}`,
   "gtag('js',new Date());",
