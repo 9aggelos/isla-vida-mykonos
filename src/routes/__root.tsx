@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
@@ -15,6 +15,7 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
 import { CookieConsent, CONSENT_KEY } from "../components/CookieConsent";
+import { watchLeadLinks } from "../lib/leadTracking";
 
 const SITE_URL = "https://www.islavidajmk.com";
 const SHARE_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -247,6 +248,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Counts clicks on WhatsApp, phone and email links as booking requests (see src/lib/leadTracking.ts).
+  useEffect(() => watchLeadLinks(), []);
   return (
     <html lang="en">
       <head>
