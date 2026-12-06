@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
+import { CookieConsent, CONSENT_KEY } from "../components/CookieConsent";
 
 const SITE_URL = "https://www.islavidajmk.com";
 const SHARE_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -77,6 +78,16 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+// Google Tag Manager container.
+const GTM_ID = "GTM-5VPS8FWX";
+const CONSENT_DEFAULTS = [
+  "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;",
+  "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});",
+  "gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);",
+  `try{var c=JSON.parse(localStorage.getItem(${JSON.stringify(CONSENT_KEY)})||'null');if(c){var m=c.marketing?'granted':'denied';gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:m,ad_user_data:m,ad_personalization:m});}}catch(e){}`,
+  "gtag('js',new Date());",
+].join("");
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -116,6 +127,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
+      // Google Tag Manager (container GTM-5VPS8FWX). Tags are managed in tagmanager.google.com.
+      // Consent Mode v2: everything starts "denied" until the visitor chooses in the cookie banner.
+      // A choice saved on an earlier visit is applied straight away. Must run before Tag Manager.
+      { children: CONSENT_DEFAULTS },
+      { src: `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`, async: true },
       {
         // Switches on the fonts preloaded above without holding up the first paint.
         children: `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(
@@ -229,7 +245,18 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        {/* Google Tag Manager for visitors without JavaScript */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         {children}
+        <CookieConsent />
         <Scripts />
         <Analytics />
       </body>
