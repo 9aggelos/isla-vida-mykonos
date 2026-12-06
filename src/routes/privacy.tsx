@@ -23,8 +23,8 @@ export const Route = createFileRoute("/privacy")({
 
 const cookies = [
   ["Essential", "Remembers your cookie choice (stored in your browser as “iv-consent”).", "Always on", "Until you clear it"],
-  ["Analytics", "Google Analytics, through Google Tag Manager: anonymous statistics on which pages are visited and how.", "Only with your consent", "Up to 14 months"],
-  ["Marketing", "Google Ads: measuring whether our ads lead to enquiries.", "Only with your consent", "Up to 13 months"],
+  ["Analytics", "Google Analytics, through Google Tag Manager: anonymous statistics on which pages are visited and how.", "With your consent in the EU, UK and Switzerland; on by default elsewhere", "Up to 14 months"],
+  ["Marketing", "Google Ads: measuring whether our ads lead to enquiries.", "With your consent in the EU, UK and Switzerland; on by default elsewhere", "Up to 13 months"],
 ];
 
 function PrivacyPage() {
@@ -61,9 +61,12 @@ function PrivacyPage() {
 
         <h2 className={h2}>Cookies</h2>
         <p className={p}>
-          Essential cookies are always on. Analytics and marketing cookies are used only if you allow them in our
-          cookie banner. Until you choose, Google tags run in a restricted mode that sets no analytics or advertising
-          cookies.
+          Essential cookies are always on. If you visit from the European Union, the European Economic Area, the
+          United Kingdom or Switzerland, analytics and marketing cookies are used only if you allow them in our
+          cookie banner; until you choose, Google tags run in a restricted mode that sets no analytics or
+          advertising cookies. Visitors from other countries have analytics and marketing cookies on by default
+          and can switch them off at any time with the button below or the “Cookie settings” link at the bottom of
+          every page.
         </p>
         <div className="mt-6 overflow-x-auto rounded-xl border border-border">
           <table className="w-full min-w-[560px] text-left text-sm">

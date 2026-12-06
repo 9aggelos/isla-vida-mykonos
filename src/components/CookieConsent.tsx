@@ -51,6 +51,23 @@ function applyChoice(choice: Choice) {
   window.dataLayer.push({ event: "consent_update", analytics: choice.analytics, marketing: choice.marketing });
 }
 
+/**
+ * The banner opens by itself only for visitors whose device is set to a European time zone
+ * (EU/EEA, UK, Switzerland and neighbours). Google applies the matching consent defaults by
+ * the visitor's location, set in __root.tsx. Everyone can open it from "Cookie settings".
+ */
+function needsConsentPrompt(): boolean {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    return (
+      zone.startsWith("Europe/") ||
+      ["Atlantic/Canary", "Atlantic/Madeira", "Atlantic/Azores", "Atlantic/Reykjavik", "Atlantic/Faroe", "Arctic/Longyearbyen"].includes(zone)
+    );
+  } catch {
+    return true;
+  }
+}
+
 /** Reopens the banner, e.g. from the footer. */
 export function openCookieSettings() {
   window.dispatchEvent(new Event(OPEN_EVENT));
@@ -64,7 +81,9 @@ export function CookieConsent() {
 
   useEffect(() => {
     const saved = readChoice();
-    if (!saved) setOpen(true);
+    if (!saved) {
+      if (needsConsentPrompt()) setOpen(true);
+    }
     else {
       setAnalytics(saved.analytics);
       setMarketing(saved.marketing);
